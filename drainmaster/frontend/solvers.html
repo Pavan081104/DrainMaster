@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrainMaster - Solvers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-600 text-white shadow-lg p-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="font-bold">DrainMaster</a>
+                <div class="space-x-4">
+                    <a href="index.html" class="hover:underline">Home</a>
+                    <a href="report.html" class="hover:underline">Report Issue</a>
+                    <a href="solvers.html" class="underline font-semibold">Solvers</a>
+                    <a href="resolver.html" class="hover:underline">Resolver Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-3xl font-bold">Solver Portal</h1>
+            <div id="resolver-header" class="text-sm text-gray-700"></div>
+        </div>
+        <p class="mb-6 text-gray-600">This page lists open reports that community solvers can claim and resolve.</p>
+
+        <div class="bg-white rounded-lg shadow p-4">
+            <div class="mb-4 flex justify-between items-center">
+                <h2 class="text-xl font-semibold">Open Reports</h2>
+                <button id="refresh-btn" class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded">Refresh</button>
+            </div>
+            <div id="solver-alert" class="mb-4"></div>
+            <div id="solvers-list" class="grid gap-4"></div>
+        </div>
+    </main>
+
+    <script src="js/solvers.js"></script>
+    <script>
+        // Display resolver name in header if logged in
+        (function(){
+            try{
+                const stored = localStorage.getItem('solver_identity');
+                if(stored){
+                    const id = JSON.parse(stored);
+                    const el = document.getElementById('resolver-header');
+                    if(el) el.textContent = `Logged in as: ${id.resolver_name}`;
+                }
+            }catch(e){}
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - DrainMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-4 space-y-2 sm:space-y-0 mobile-nav">
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <a href="index.html" class="text-lg sm:text-xl font-bold">DrainMaster</a>
+                    <a href="index.html" class="hover:text-blue-200 px-2 sm:px-3 py-2 rounded-lg text-sm">View Issues</a>
+                    <a href="report.html" class="hover:text-blue-200 px-2 sm:px-3 py-2 rounded-lg text-sm">Report Issue</a>
+                    <a href="index.html" class="bg-blue-700 px-2 sm:px-3 py-2 rounded-lg text-sm">← Back to Home</a>
+                </div>
+                <div class="flex items-center space-x-2 sm:space-x-4" id="auth-buttons">
+                    <button id="login-btn" class="bg-blue-500 hover:bg-blue-700 px-3 sm:px-4 py-2 rounded-lg text-sm">Login</button>
+                    <button id="signup-btn" class="bg-green-500 hover:bg-green-700 px-3 sm:px-4 py-2 rounded-lg text-sm">Sign Up</button>
+                </div>
+                <div class="hidden" id="user-profile">
+                    <span id="user-name" class="mr-2 sm:mr-4 text-sm"></span>
+                    <a href="profile.html" class="bg-gray-200 hover:bg-gray-300 text-blue-700 px-3 sm:px-4 py-2 rounded-lg text-sm">Profile</a>
+                    <button id="logout-btn" class="bg-red-500 hover:bg-red-700 px-3 sm:px-4 py-2 rounded-lg text-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mobile-spacing">
+        <!-- Loading State -->
+        <div id="loading" class="text-center py-12">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p class="mt-4 text-gray-600">Loading profile...</p>
+        </div>
+
+        <!-- Profile Content -->
+        <div id="profile-content" class="hidden">
+            <!-- User Info Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8 mobile-card">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
+                        <span class="text-2xl font-bold text-blue-600" id="user-avatar">👤</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900" id="profile-username">Loading...</h1>
+                        <p class="text-gray-600" id="profile-email">Loading...</p>
+                        <p class="text-sm text-gray-500">Joined: <span id="profile-joined">Loading...</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 mobile-stats">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center mobile-card">
+                    <div class="text-3xl font-bold text-blue-600" id="total-reports">0</div>
+                    <div class="text-gray-600">Reports</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center mobile-card">
+                    <div class="text-3xl font-bold text-green-600" id="total-upvotes">0</div>
+                    <div class="text-gray-600">Upvotes Received</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center mobile-card">
+                    <div class="text-3xl font-bold text-purple-600" id="total-comments">0</div>
+                    <div class="text-gray-600">Comments</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center mobile-card">
+                    <div class="text-3xl font-bold text-orange-600" id="upvoted-posts">0</div>
+                    <div class="text-gray-600">Posts Upvoted</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-white rounded-lg shadow-lg mb-8 mobile-card">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6 mobile-tabs">
+                        <button class="tab-btn active py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium" data-tab="reports">
+                            My Reports
+                        </button>
+                        <button class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" data-tab="upvoted">
+                            Upvoted Posts
+                        </button>
+                        <button class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" data-tab="comments">
+                            My Comments
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-6">
+                    <!-- Reports Tab -->
+                    <div id="reports-tab" class="tab-content active">
+                        <h3 class="text-lg font-semibold mb-4">My Reports</h3>
+                        <div id="reports-list" class="space-y-4">
+                            <!-- Reports will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Upvoted Posts Tab -->
+                    <div id="upvoted-tab" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold mb-4">Posts I've Upvoted</h3>
+                        <div id="upvoted-list" class="space-y-4">
+                            <!-- Upvoted posts will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Comments Tab -->
+                    <div id="comments-tab" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold mb-4">My Comments</h3>
+                        <div id="comments-list" class="space-y-4">
+                            <!-- Comments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="hidden text-center py-12">
+            <div class="text-red-500 text-4xl mb-4">⚠️</div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-2">Failed to Load Profile</h2>
+            <p class="text-gray-600 mb-4">Please make sure you're logged in and try again.</p>
+            <a href="index.html" class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">Go Home</a>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold">Login</h2>
+                    <button id="close-login-modal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="alert-container"></div>
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label for="loginEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="loginPassword" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center mt-4">
+                    Don't have an account? 
+                    <button class="switch-to-signup text-blue-500 hover:text-blue-700">Sign up</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold">Sign Up</h2>
+                    <button id="close-signup-modal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="alert-container"></div>
+                <form id="signupForm" class="space-y-4">
+                    <div>
+                        <label for="signupName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="signupName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="signupEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="signupEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="signupPassword" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="signupPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-center mt-4">
+                    Already have an account? 
+                    <button class="switch-to-login text-blue-500 hover:text-blue-700">Login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html> 

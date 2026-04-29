@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fixes - DrainMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">🧪 DrainMaster Fixes Test</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Test Login/Signup -->
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4">🔐 Authentication Test</h2>
+                <p class="text-gray-600 mb-4">Test if login and signup buttons work:</p>
+                
+                <div class="space-y-3">
+                    <button onclick="testLoginButton()" class="w-full bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                        Test Login Button
+                    </button>
+                    <button onclick="testSignupButton()" class="w-full bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                        Test Signup Button
+                    </button>
+                    <button onclick="testAuthObject()" class="w-full bg-purple-500 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">
+                        Test Auth Object
+                    </button>
+                </div>
+                
+                <div id="auth-test-result" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Test Map -->
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4">🗺️ Map Test</h2>
+                <p class="text-gray-600 mb-4">Test if map functionality works:</p>
+                
+                <div class="space-y-3">
+                    <button onclick="testMapObject()" class="w-full bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                        Test Map Object
+                    </button>
+                    <button onclick="testLocation()" class="w-full bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                        Test Location
+                    </button>
+                </div>
+                
+                <div id="map-test-result" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="mt-8 bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-xl font-semibold mb-4">📊 Test Results</h2>
+            <div id="test-results" class="space-y-2">
+                <p class="text-gray-600">Click the test buttons above to see results...</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mt-8 flex gap-4">
+            <a href="index.html" class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                Go to Main Dashboard
+            </a>
+            <a href="report.html" class="bg-green-500 hover:bg-green-700 text-white px-6 py-3 rounded-lg">
+                Go to Report Page
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.className = `mt-4 p-3 rounded-lg ${type === 'success' ? 'bg-green-100 text-green-800' : type === 'error' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'}`;
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function addTestResult(message, type = 'info') {
+            const results = document.getElementById('test-results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `p-2 rounded ${type === 'success' ? 'bg-green-100 text-green-800' : type === 'error' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'}`;
+            resultDiv.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            results.appendChild(resultDiv);
+        }
+
+        function testLoginButton() {
+            try {
+                if (window.auth && typeof window.auth.showLoginModal === 'function') {
+                    showResult('auth-test-result', '✅ Login button works! Auth object is available.', 'success');
+                    addTestResult('Login button test: PASSED', 'success');
+                } else {
+                    showResult('auth-test-result', '❌ Login button failed! Auth object not available.', 'error');
+                    addTestResult('Login button test: FAILED - Auth object not found', 'error');
+                }
+            } catch (error) {
+                showResult('auth-test-result', `❌ Error: ${error.message}`, 'error');
+                addTestResult(`Login button test: ERROR - ${error.message}`, 'error');
+            }
+        }
+
+        function testSignupButton() {
+            try {
+                if (window.auth && typeof window.auth.showSignupModal === 'function') {
+                    showResult('auth-test-result', '✅ Signup button works! Auth object is available.', 'success');
+                    addTestResult('Signup button test: PASSED', 'success');
+                } else {
+                    showResult('auth-test-result', '❌ Signup button failed! Auth object not available.', 'error');
+                    addTestResult('Signup button test: FAILED - Auth object not found', 'error');
+                }
+            } catch (error) {
+                showResult('auth-test-result', `❌ Error: ${error.message}`, 'error');
+                addTestResult(`Signup button test: ERROR - ${error.message}`, 'error');
+            }
+        }
+
+        function testAuthObject() {
+            try {
+                if (window.auth) {
+                    const methods = ['showLoginModal', 'showSignupModal', 'hideLoginModal', 'hideSignupModal', 'logout'];
+                    const missingMethods = methods.filter(method => typeof window.auth[method] !== 'function');
+                    
+                    if (missingMethods.length === 0) {
+                        showResult('auth-test-result', '✅ Auth object is fully functional!', 'success');
+                        addTestResult('Auth object test: PASSED - All methods available', 'success');
+                    } else {
+                        showResult('auth-test-result', `⚠️ Auth object missing methods: ${missingMethods.join(', ')}`, 'error');
+                        addTestResult(`Auth object test: PARTIAL - Missing methods: ${missingMethods.join(', ')}`, 'error');
+                    }
+                } else {
+                    showResult('auth-test-result', '❌ Auth object not found!', 'error');
+                    addTestResult('Auth object test: FAILED - Object not found', 'error');
+                }
+            } catch (error) {
+                showResult('auth-test-result', `❌ Error: ${error.message}`, 'error');
+                addTestResult(`Auth object test: ERROR - ${error.message}`, 'error');
+            }
+        }
+
+        function testMapObject() {
+            try {
+                if (window.mapManager) {
+                    showResult('map-test-result', '✅ Map manager is available!', 'success');
+                    addTestResult('Map object test: PASSED', 'success');
+                } else if (window.reportMap) {
+                    showResult('map-test-result', '✅ Report map is available!', 'success');
+                    addTestResult('Map object test: PASSED (Report map)', 'success');
+                } else {
+                    showResult('map-test-result', '❌ No map objects found!', 'error');
+                    addTestResult('Map object test: FAILED - No map objects found', 'error');
+                }
+            } catch (error) {
+                showResult('map-test-result', `❌ Error: ${error.message}`, 'error');
+                addTestResult(`Map object test: ERROR - ${error.message}`, 'error');
+            }
+        }
+
+        function testLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        showResult('map-test-result', `✅ Location works! Lat: ${position.coords.latitude.toFixed(4)}, Lng: ${position.coords.longitude.toFixed(4)}`, 'success');
+                        addTestResult('Location test: PASSED', 'success');
+                    },
+                    (error) => {
+                        showResult('map-test-result', `❌ Location failed: ${error.message}`, 'error');
+                        addTestResult(`Location test: FAILED - ${error.message}`, 'error');
+                    }
+                );
+            } else {
+                showResult('map-test-result', '❌ Geolocation not supported', 'error');
+                addTestResult('Location test: FAILED - Geolocation not supported', 'error');
+            }
+        }
+
+        // Auto-run some tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testAuthObject();
+                testMapObject();
+            }, 1000);
+        });
+    </script>
+</body>
+</html> 
